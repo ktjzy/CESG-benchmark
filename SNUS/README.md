@@ -35,7 +35,7 @@ from pathlib import Path
 
 root = Path("SNUS")
 split = "test"
-records = json.loads((root / "annotations" / f"test_caption.json").read_text(encoding="utf-8"))
+records = json.loads((root / "annotations" / f"{split}_caption.json").read_text(encoding="utf-8"))
 for record in records:
     image = root / split / record["image_id"] / "raw_image.jpg"
     assert image.is_file(), image
