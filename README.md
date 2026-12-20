@@ -1,5 +1,16 @@
 # CESG-benchmark
 
+## SNUS dataset
+
+The Scene Negation Understanding under Safety Cognition (SNUS) dataset contains 12,118 image–caption pairs. Each English caption describes safety-related objects, attributes or relationships that are missing from a scene.
+
+| Split | Pairs | Annotations | Images |
+| --- | ---: | --- | --- |
+| Training and validation combined | 10,318 | [train_caption.json](SNUS/annotations/train_caption.json) | [Six ZIP files](SNUS/README.md#image-downloads) |
+| Test | 1,800 | [test_caption.json](SNUS/annotations/test_caption.json) | [SNUS_test.zip](https://github.com/ktjzy/CESG-benchmark/releases/download/snus-dataset-v1.0/SNUS_test.zip) |
+
+[Dataset layout and loading example](SNUS/README.md) · [Image downloads and SHA-256 checksums](https://github.com/ktjzy/CESG-benchmark/releases/tag/snus-dataset-v1.0)
+
 ## SNUS annotation software
 
 The SNUS annotation tool supports three-person review of safety-related omissions in images. Two annotators write independent Chinese descriptions. A third reviewer checks the image and locks a human draft before optionally requesting GPT-4o suggestions. The reviewer decides which statements to save.
@@ -35,4 +46,4 @@ python -B src/main.py
 
 Run `python -B src/main.py --self-check` to test three local processes using synthetic images and simulated model responses. See `tests/` for network, workflow, editor and API tests. The build script `build.ps1` packages the Windows executable and runs the same self-check.
 
-This distribution contains the annotation software. It includes no SNUS image collection, annotation records or API credentials.
+The Windows package contains the annotation software only. Download the dataset separately using the links above.
